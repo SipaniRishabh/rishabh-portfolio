@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spinny: Seller Self-Inspection | Rishabh Sipani</title>
+  <meta name="description" content="How a guided seller self-inspection flow cut Spinny's used-car procurement turnaround by 2 days and raised car acquisitions by 18%.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main class="cs-shell">
+  <div class="cs-top"><span>Case Study</span><a href="../../#cases">← Rishabh Sipani · All work</a></div>
+
+  <header class="cs-sec cs-head">
+    <div class="meta"><span><span class="num">04</span>Spinny · Supply</span><span class="live">LIVE</span></div>
+    <div class="big">+18%</div>
+    <h1>Seller Self-Inspection</h1>
+  </header>
+  <div class="cs-facts">
+    <div><span>Role</span>Associate Product Manager</div>
+    <div><span>Company</span>Spinny</div>
+    <div><span>Partners</span>Ops and Pricing teams</div>
+    <div><span>Status</span>Live</div>
+  </div>
+
+  <section class="cs-sec">
+    <h2>TL;DR</h2>
+    <ul class="arrows">
+      <li>Supply is the constraint for a used-car retailer. Sellers had to wait for an inspector visit before getting a firm price.</li>
+      <li>I launched a guided flow where sellers inspect their own car: fixed photo angles, structured questions and a price range.</li>
+      <li>Procurement turnaround dropped by <span class="hl">2 days</span>, and car acquisitions rose <span class="hl">18%</span>, with no extra inspectors.</li>
+    </ul>
+  </section>
+
+  <section class="cs-sec toc">
+    <span class="lbl">On this page</span>
+    <a href="#problem">The Problem</a><a href="#options">Options</a><a href="#prototype">Prototype</a><a href="#built">What We Launched</a><a href="#tradeoffs">Trade-offs</a>
+  </section>
+
+  <section class="cs-sec" id="problem">
+    <h2>The Problem</h2>
+    <p>To sell to Spinny, a seller booked an inspection and waited for a slot. Every day of waiting gave competitors a chance to buy the car first, and inspector capacity was expensive and limited.</p>
+  </section>
+  <div class="quote">
+    <p>"No cars, no sales. Every day a seller waits is a day they can sell somewhere else."</p>
+    <small>Why turnaround time was the metric that mattered.</small>
+  </div>
+
+  <section class="cs-sec" id="options">
+    <h2>Options Considered</h2>
+    <table class="dec">
+      <tr><th>Option</th><th>Verdict</th></tr>
+      <tr><td>Hire more inspectors</td><td>Rejected. Cost grows with every car, and sellers still wait.</td></tr>
+      <tr><td>Faster scheduling</td><td>Only partly cuts the wait.</td></tr>
+      <tr><td>Seller self-inspection</td><td><span class="hl">Chosen.</span> Sellers start right away, at any time, with no extra headcount. The risk is inaccurate self-reports, so we built controls for it.</td></tr>
+    </table>
+  </section>
+
+  <figure class="proto" id="prototype">
+    <div class="mock phones" role="img" aria-label="Two phone mockups of Spinny self-inspection: a grid of required photo angles with four done, then condition questions followed by an estimated price range.">
+      <div class="phone"><div class="notch"><i></i></div><div class="scr">
+        <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <h6>Photograph your car</h6>
+        <span class="muted">Follow the outline. Good light helps.</span>
+        <div class="angles" style="margin-top:8px">
+          <div class="done">Front</div><div class="done">Rear</div><div class="done">Left</div>
+          <div class="done">Right</div><div>Odometer</div><div>Interior</div>
+        </div>
+        <span class="go">Next: Odometer</span>
+      </div></div>
+      <div class="phone"><div class="notch"><i></i></div><div class="scr">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <h6>A few quick questions</h6>
+        <div class="q-row"><span>Any accident repairs?</span><b>No</b></div>
+        <div class="q-row"><span>Owners</span><b>1st</b></div>
+        <div class="q-row"><span>Service records</span><b>Yes</b></div>
+        <div class="q-row"><span>Tyre condition</span><b>Good</b></div>
+        <div class="offer"><span class="muted">Your estimated price</span><b>₹4.6L – ₹4.9L</b><span class="muted">Final price after a quick check at pickup</span></div>
+        <span class="go">Book pickup</span>
+      </div></div>
+    </div>
+    <figcaption>Illustrative prototype: guided photos → structured questions → a price range.</figcaption>
+  </figure>
+
+  <section class="cs-sec" id="built">
+    <h2>What We Launched</h2>
+    <ul>
+      <li><b>Guided photos</b> from fixed angles, so pricing gets consistent inputs.</li>
+      <li><b>Structured condition questions</b> instead of free text, so answers map straight into the pricing logic.</li>
+      <li><b>A price range, not a fixed number</b>, followed by a physical check before payment.</li>
+      <li><b>A guardrail metric:</b> how often the price changed at pickup, tracked alongside turnaround time and the number of cars acquired.</li>
+    </ul>
+  </section>
+
+  <div class="stat-band">
+    <div><b>−2 days</b><span>procurement turnaround</span></div>
+    <div><b>+18%</b><span>cars acquired</span></div>
+    <div><b>0</b><span>extra inspectors needed to scale</span></div>
+  </div>
+  <div class="talk"><span>Working on a similar problem?</span><a href="../../#contact">Let's talk ↗</a></div>
+
+  <section class="cs-sec" id="tradeoffs">
+    <h2>Trade-offs and What I'd Do Differently</h2>
+    <ul class="arrows">
+      <li><b>Speed vs price accuracy:</b> offers came faster, with more risk of renegotiation. Structured inputs and the check at pickup kept that in bounds.</li>
+      <li><b>Seller effort:</b> some sellers didn't want to do the work, so booking an inspector stayed an option.</li>
+      <li><b>Next time:</b> add automated photo-quality and damage checks earlier, and track renegotiation from day one.</li>
+    </ul>
+  </section>
+
+  <nav class="cs-next" aria-label="Case studies"><a href="../rightlife/">← RightLife</a><a href="../../#builds">Next: Independent AI Products →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parker: RAG + Text-to-SQL Assistant for PMs | Rishabh Sipani</title>
+  <meta name="description" content="How Parker halved ad-hoc data and product questions and cut release-note effort by 90%, with cited RAG answers and guarded text-to-SQL.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main class="cs-shell">
+  <div class="cs-top"><span>Case Study</span><a href="../../#cases">← Rishabh Sipani · All work</a></div>
+
+  <header class="cs-sec cs-head">
+    <div class="meta"><span><span class="num">02</span>Prezent.ai · Parker</span><span class="live">LIVE</span></div>
+    <div class="big">−50%</div>
+    <h1>RAG + Text-to-SQL Assistant for PMs</h1>
+  </header>
+  <div class="cs-facts">
+    <div><span>Role</span>Co-lead · owned the RAG pipeline</div>
+    <div><span>Company</span>Prezent.ai</div>
+    <div><span>Users</span>~30 weekly · Product, GTM, leadership</div>
+    <div><span>Status</span>Live</div>
+  </div>
+
+  <section class="cs-sec">
+    <h2>TL;DR</h2>
+    <ul class="arrows">
+      <li>"Who owns this?" "Did it ship?" "How many users last week?" Each question interrupted a person, and the answer was spread across <b>5 systems</b>.</li>
+      <li>We built one assistant with a router. People ask in Google Chat or on the web, and it picks the right skill: cited knowledge, guarded SQL, release history, customer feedback or Jira.</li>
+      <li>Ad-hoc questions sent to people fell by <span class="hl">50%</span>. Release-note effort fell by <span class="hl">90%</span> (~4.5 hrs → ~25 min).</li>
+    </ul>
+  </section>
+
+  <section class="cs-sec toc">
+    <span class="lbl">On this page</span>
+    <a href="#problem">The Problem</a><a href="#prototype">Prototype</a><a href="#built">How It Works</a><a href="#bug">The Hardest Bug</a><a href="#decisions">Key Decisions</a><a href="#evals">Evals</a>
+  </section>
+
+  <section class="cs-sec" id="problem">
+    <h2>The Problem</h2>
+    <p>Knowledge lived in Confluence, Drive, Jira, Gong and the data warehouse. Data questions queued up behind analysts. After every release a PM spent <span class="hl">4–5 hours</span> going through 40–80 tickets, chasing developers and writing three versions of the notes. Customer feedback sat in individual Gong calls, and usage drops only surfaced at renewal.</p>
+  </section>
+  <div class="quote">
+    <p>"One made-up number in a leadership meeting kills a data tool."</p>
+    <small>The rule every design decision was checked against.</small>
+  </div>
+
+  <figure class="proto" id="prototype">
+    <div class="mock browser parker" role="img" aria-label="Mockup of Parker chat. A user asks how many users used AI Builder last week. Parker answers with a number, a small bar chart, the SQL it ran and its sources, then drafts release notes.">
+      <div class="bar"><i></i><i></i><i></i><span class="url">parker · Ask</span></div>
+      <div class="body">
+        <div class="side-nav"><div class="on">Ask</div><div>Release notes</div><div>Pulse</div><div>Customer 360</div><div>Golden sets</div></div>
+        <div class="chat">
+          <div class="q">How many users used AI Builder last week?</div>
+          <div class="a">
+            <span class="pill blue">Platform Insights · confidence 0.82</span>
+            <div class="big" style="margin-top:6px">1,284 active users</div>
+            <span class="muted">Down 6% on the week before. Internal staff are excluded, per the "active user" definition.</span>
+            <div class="chart"><span style="height:70%"></span><span style="height:78%"></span><span style="height:85%"></span><span style="height:92%"></span><span style="height:86%"></span></div>
+            <code>SELECT COUNT(DISTINCT user_id) FROM feature_events
+WHERE feature = 'ai_builder' AND is_internal = false
+  AND event_date >= current_date - 7 LIMIT 101;</code>
+            <div class="sources">Read-only · 1 query · definition: Metrics glossary v3</div>
+          </div>
+          <div class="q">Draft release notes for 12.4</div>
+          <div class="a"><span class="pill good">42 tickets read · 31 shipped</span> <span class="muted">Grouped by feature and PM · Confluence, Chat and customer versions ready for review</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Illustrative prototype: every number comes with the SQL behind it. The data is made up.</figcaption>
+  </figure>
+
+  <section class="cs-sec" id="built">
+    <h2>How It Works</h2>
+    <ul>
+      <li><b>Router:</b> one call scores every skill. At 0.6 or above it runs the skill, between 0.4 and 0.6 it asks the user a yes/no question, and below 0.4 it falls back to knowledge Q&amp;A. Adding a skill is a database row.</li>
+      <li><b>Knowledge RAG (my part):</b> sync runs twice a day, with PII scrubbed. Docs are split into ~300-token chunks with dense and sparse embeddings in Qdrant. Queries are rewritten (including HyDE for vague ones), then results are ranked by a hybrid score: 0.65 similarity, 0.15 recency, 0.2 authority. Every answer is cited, and a user's access level is enforced as a filter that fails closed.</li>
+      <li><b>Guarded text-to-SQL:</b>
+        <ol>
+          <li>The model sees only allowlisted tables.</li>
+          <li>sqlglot only lets a single SELECT through.</li>
+          <li>Queries run read-only, with a forced LIMIT and a timeout.</li>
+          <li>The SQL is always shown to the user.</li>
+        </ol>
+      </li>
+      <li><b>Release notes as a pipeline:</b> an LLM reads each ticket's status and comments. Code holds the structure, link formats, character limits and the removal of ticket IDs.</li>
+      <li><b>Pulse:</b> a daily digest of declining accounts and top customer issues. Priority is a code rule (a >$1M ARR account, or 5+ companies), not an LLM score.</li>
+    </ul>
+  </section>
+
+  <div class="stat-band">
+    <div><b>−90%</b><span>release-note effort (~270 → ~25 min)</span></div>
+    <div><b>+42%</b><span>more accounts matched to Salesforce (1,336 → 1,902)</span></div>
+    <div><b>~60%</b><span>fewer classifier input tokens with prompt caching</span></div>
+  </div>
+  <div class="talk"><span>Working on a similar problem?</span><a href="../../#contact">Let's talk ↗</a></div>
+
+  <section class="cs-sec" id="bug">
+    <h2>The Hardest Bug: Right SQL, Wrong Answer</h2>
+    <p>Parker told a user a customer's usage was growing when it had actually fallen from <span class="hl">591 to 544</span>. The SQL ran fine, but the answer added up distinct users per team, and some people belong to several teams.</p>
+    <p class="insight">Fix: the database computes the true grand total. The prompt is no longer allowed to add up totals itself. Prompts guide the model; anything that must always be true lives in code.</p>
+  </section>
+
+  <section class="cs-sec" id="decisions">
+    <h2>Key Decisions</h2>
+    <table class="dec">
+      <tr><th>Decision</th><th>Choice and why</th></tr>
+      <tr><td>Where it lives</td><td>Google Chat first, plus web. That's where people were already asking.</td></tr>
+      <tr><td>One bot or many</td><td>One assistant with many skills. Users don't know which system holds the answer.</td></tr>
+      <tr><td>RAG vs fine-tuning</td><td>RAG. Docs change every release, answers must cite their sources, and access levels must hold.</td></tr>
+      <tr><td>Retrieval</td><td>Hybrid search plus re-ranking. Docs are full of exact tokens like ticket keys and versions, which embeddings blur.</td></tr>
+      <tr><td>What to fix first</td><td>Security and measurement first (an access-level bypass, golden sets). Grounding and injection defence next. Cost last.</td></tr>
+    </table>
+  </section>
+
+  <section class="cs-sec" id="evals">
+    <h2>Evals</h2>
+    <ul class="arrows">
+      <li><b>41</b> routing cases run against the live model, because unit tests mock the model and miss prompt drift.</li>
+      <li>Golden sets for classification, SQL validation, structure grounding, topic clustering (≥90% pairwise agreement) and "never invent ARR".</li>
+      <li>Gap I'd close next: a golden set for RAG answer quality, with an LLM judge calibrated against human ratings, running in CI.</li>
+    </ul>
+  </section>
+
+  <nav class="cs-next" aria-label="Case studies"><a href="../paulie/">← Paulie</a><a href="../rightlife/">Next: RightLife →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paulie: AI Colleague for Pharma Deck Reviews | Rishabh Sipani</title>
+  <meta name="description" content="How Paulie cut expert review time per pharma deck by about 77%, using multimodal review, verbatim-quote claim checks and a guarded self-learning loop.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main class="cs-shell">
+  <div class="cs-top"><span>Case Study</span><a href="../../#cases">← Rishabh Sipani · All work</a></div>
+
+  <header class="cs-sec cs-head">
+    <div class="meta"><span><span class="num">01</span>Prezent.ai · Paulie</span><span class="live">LIVE</span></div>
+    <div class="big">~77%</div>
+    <h1>AI Colleague for Pharma Deck Reviews</h1>
+  </header>
+  <div class="cs-facts">
+    <div><span>Role</span>Product owner &amp; main builder</div>
+    <div><span>Company</span>Prezent.ai</div>
+    <div><span>Users</span>~20 US Presentation Experts</div>
+    <div><span>Status</span>Live</div>
+  </div>
+
+  <section class="cs-sec">
+    <h2>TL;DR</h2>
+    <ul class="arrows">
+      <li>Senior reviewers spent <span class="hl">~65 min</span> per deck reading it and checking each claim against source PDFs by hand.</li>
+      <li>I built <b>8 focused review tools in one hub</b>, started from the client's Zendesk ticket. The flagship is a Claim Verifier the model can't fake.</li>
+      <li>Review time dropped to <span class="hl">~15 min per deck</span>, freeing <b>~62 expert hours a week</b>, worth <span class="hl">~$195K/yr</span>.</li>
+    </ul>
+  </section>
+
+  <section class="cs-sec toc">
+    <span class="lbl">On this page</span>
+    <a href="#problem">The Problem</a><a href="#why">Why Not Just Claude</a><a href="#prototype">Prototype</a><a href="#built">What I Built</a><a href="#decisions">Key Decisions</a><a href="#learned">What I'd Do Differently</a>
+  </section>
+
+  <section class="cs-sec" id="problem">
+    <h2>The Problem</h2>
+    <p>Presentation Experts review medical and pharma decks before they go to clients. A Cold Read took <span class="hl">30–40 min</span>. Checking claims meant opening every source PDF to find the number, which took about 30 min more. They're the most expensive, hardest-to-hire people in Services, so their time limited how much pharma work Prezent could take on.</p>
+  </section>
+  <div class="quote">
+    <p>"A missed unsupported claim isn't a typo. In pharma, it's a compliance risk."</p>
+    <small>Why we couldn't just make review faster. It also had to be provably right.</small>
+  </div>
+
+  <section class="cs-sec" id="why">
+    <h2>Why Not Just Claude?</h2>
+    <p>The team already pasted decks into Claude. That gave them one long answer to map back to the slides, large decks got cut off, every reviewer wrote their own prompt, and "supported" came with no proof the model had read the source.</p>
+    <p class="insight">Claude is the engine. Paulie is the workflow: ticket context, slide-by-slide findings, house rules built in, and proof for every claim.</p>
+  </section>
+
+  <figure class="proto" id="prototype">
+    <div class="mock browser paulie" role="img" aria-label="Mockup of Paulie's Claim Verifier. A slide in the middle has one verified claim highlighted green and one unsupported claim highlighted red. A findings panel on the right shows the source quote and page citation, with accept, edit and dismiss buttons.">
+      <div class="bar"><i></i><i></i><i></i><span class="url">paulie · Claim Verifier</span></div>
+      <div class="toolbar">
+        <span class="tab">Cold Read</span><span class="tab on">Claim Verifier</span><span class="tab">Medical Editor</span><span class="tab">MLR Review</span><span class="tab">Condenser</span>
+        <span class="pill blue ticket">Ticket #48213 · 3 tools suggested</span>
+      </div>
+      <div class="body">
+        <div class="rail"><div></div><div class="on flag"></div><div></div><div class="flag"></div><div></div><div></div><div></div></div>
+        <div class="slide">
+          <div class="canvas">
+            <h5>Phase 3 efficacy results</h5>
+            <p><mark class="ok">Primary endpoint met in 62% of patients</mark> vs 41% on placebo.</p>
+            <p><mark class="no">Best-in-class safety profile</mark> across all subgroups.</p>
+            <div class="bars"><span style="height:62%"></span><span style="height:41%"></span><span style="height:78%"></span><span style="height:52%"></span></div>
+          </div>
+          <p class="muted" style="margin-top:8px">Slide 2 of 48 · 2 claims found · 1 needs a source</p>
+        </div>
+        <div class="findings">
+          <div class="finding">
+            <span class="pill good">Supported</span>
+            <q>…the primary endpoint was achieved by 62.1% of patients…</q>
+            <span class="muted">Source A, p.7 · quote verified in code</span>
+          </div>
+          <div class="finding">
+            <span class="pill bad">No source found</span>
+            <p style="margin:4px 0">Comparative claim. The author must decide; Paulie won't auto-fix it.</p>
+            <span class="mini-btn dark">Accept</span><span class="mini-btn">Edit</span><span class="mini-btn">Dismiss</span>
+          </div>
+          <div class="finding">
+            <span class="pill warn">Lesson applied</span>
+            <p style="margin:4px 0" class="muted">"Don't flag em dashes in speaker notes" · approved by the lead reviewer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Illustrative prototype: each claim is highlighted on its slide, with its source quote and page citation beside it. No client data.</figcaption>
+  </figure>
+
+  <section class="cs-sec" id="built">
+    <h2>What I Built</h2>
+    <ul>
+      <li><b>A review hub with 8 tools:</b> Cold Read (Structure, Proofread, Editorial), Medical Editor (AMA 11th or the client's style guide), MLR pre-screen, Claim Verifier, Poster Review, Summarizer, Condenser and Sanitization. Paulie reads the Zendesk ticket and suggests which ones to run.</li>
+      <li><b>Multimodal reading:</b> it renders every slide and reads the image and the text together. Decks of 100+ slides are processed in batches.</li>
+      <li><b>A two-pass Claim Verifier:</b>
+        <ol>
+          <li>Hybrid search (embeddings or BM25) plus a <b>numeric index</b> of every number on every page finds candidate passages.</li>
+          <li>The model must return a verbatim quote, and a substring check in code confirms it exists.</li>
+          <li>A separate call judges whether the quote supports the claim.</li>
+        </ol>
+      </li>
+      <li><b>A self-learning loop:</b> each accept, edit or dismiss is weighted and turned into a short, scoped lesson. A lead's lessons apply to everyone; anyone else's need a lead's approval or the same feedback from a second reviewer.</li>
+      <li><b>A Timesheet inside the tool:</b> you can't prove time saved without tracking time.</li>
+    </ul>
+  </section>
+
+  <div class="stat-band">
+    <div><b>~65 → ~15</b><span>minutes of review per deck</span></div>
+    <div><b>~62.5 hrs</b><span>of expert time freed per week</span></div>
+    <div><b>~$2</b><span>AI cost per run</span></div>
+  </div>
+  <div class="talk"><span>Working on a similar problem?</span><a href="../../#contact">Let's talk ↗</a></div>
+
+  <section class="cs-sec" id="decisions">
+    <h2>Key Decisions</h2>
+    <table class="dec">
+      <tr><th>Decision</th><th>Choice and why</th></tr>
+      <tr><td>One button vs focused tools</td><td>8 focused tools. Reviewers trust a tool they can predict, and each tool can be evaluated on its own.</td></tr>
+      <tr><td>Fine-tuning vs prompt lessons</td><td>Lessons. ~20 users don't produce enough data to fine-tune. Lessons work instantly and are explainable and reversible.</td></tr>
+      <tr><td>Who decides</td><td>The reviewer, always. Pharma "author decision" traps are flagged, never auto-fixed.</td></tr>
+      <tr><td>Guardrails on learning</td><td>Lessons take at most ~10% of the prompt, never hide high-severity findings, and hide at most 30% of findings.</td></tr>
+      <tr><td>Model use</td><td>Named model slots per feature, switchable without a deploy. Quick, Balanced and Thorough modes map to Haiku, Sonnet and Opus.</td></tr>
+    </table>
+  </section>
+
+  <section class="cs-sec" id="learned">
+    <h2>What I'd Do Differently</h2>
+    <ul class="arrows">
+      <li>Instrument the baseline and the dismiss rate on day one. Our analytics showed zero for weeks because every event was silently rejected.</li>
+      <li>Load-test with the largest real decks early. Decks over 200 MB and over 100 slides broke the first version.</li>
+      <li>Keep a holdout running to prove the learning loop makes Paulie more accurate, not just quieter.</li>
+    </ul>
+    <p style="margin-top:14px">My role: I wrote the PRD, designed the self-learning loop, and wrote about 100 PRs with Claude Code. Engineering reviewed PRs and ran the infrastructure. The lead reviewers were my design partners.</p>
+  </section>
+
+  <nav class="cs-next" aria-label="Case studies"><a href="../../#cases">← All work</a><a href="../parker/">Next: Parker →</a></nav>
+</main>
+</body>
+</html>

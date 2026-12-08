@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RightLife.ai: From Closed Beta to a Paying Habit | Rishabh Sipani</title>
+  <meta name="description" content="How RightLife.ai grew MAU from 3.5K to 10K+ and MRR from ₹39K to ₹2L with goal-based onboarding, daily habit loops and all-access pricing.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main class="cs-shell">
+  <div class="cs-top"><span>Case Study</span><a href="../../#cases">← Rishabh Sipani · All work</a></div>
+
+  <header class="cs-sec cs-head">
+    <div class="meta"><span><span class="num">03</span>JetSynthesys · RightLife.ai</span><span class="live">LIVE</span></div>
+    <div class="big">₹24L ARR</div>
+    <h1>From Closed Beta to a Paying Habit</h1>
+  </header>
+  <div class="cs-facts">
+    <div><span>Role</span>Product Manager · founding product team</div>
+    <div><span>Company</span>JetSynthesys</div>
+    <div><span>Team</span>Led a team of 4</div>
+    <div><span>Status</span>Live</div>
+  </div>
+
+  <section class="cs-sec">
+    <h2>TL;DR</h2>
+    <ul class="arrows">
+      <li>I joined while RightLife was in beta, with rough wireframes and a 6-month roadmap. We launched V1 in March 2024 after a closed beta with <b>~1,500 users</b> from partner gyms and wellness centres.</li>
+      <li>V1 was a set of features, not one experience. In V2 I rebuilt it around <b>goals, daily habits and a single plan</b>.</li>
+      <li>MAU grew from <span class="hl">3.5K to 10K+</span> and MRR from <span class="hl">₹39K to ₹2L</span>. DAU/MAU went from <span class="hl">14% to 21%</span>.</li>
+    </ul>
+  </section>
+
+  <section class="cs-sec toc">
+    <span class="lbl">On this page</span>
+    <a href="#problem">The Problem</a><a href="#prototype">Prototype</a><a href="#onboarding">Onboarding</a><a href="#habits">Habit Loops</a><a href="#pricing">Pricing</a><a href="#buildbuy">Build vs Buy</a><a href="#learned">What I Learned</a>
+  </section>
+
+  <section class="cs-sec" id="problem">
+    <h2>The Problem</h2>
+    <p>RightLife brought four health pillars into one app: EatRight, MoveRight, SleepRight and ThinkRight. After launch, users installed it but didn't build a habit. Three things got in the way:</p>
+    <ul>
+      <li>Too much choice on day one.</li>
+      <li>Logging a meal took ~20 seconds.</li>
+      <li>Insights only appeared after days of logging, and many users left before then.</li>
+    </ul>
+    <p>Feature-gated paywalls also asked users to buy one product in pieces.</p>
+  </section>
+  <div class="quote">
+    <p>"We had built a collection of wellness features, not a health experience."</p>
+    <small>What the V1 usage data told us.</small>
+  </div>
+
+  <figure class="proto" id="prototype">
+    <div class="mock phones" role="img" aria-label="Three phone mockups of RightLife: goal-based onboarding, Snap Meal photo logging with macros, and the all-access subscription at 299 rupees a month.">
+      <div class="phone"><div class="notch"><i></i></div><div class="scr">
+        <span class="muted">Step 2 of 4</span>
+        <h6>What's your main goal?</h6>
+        <span class="chip on">Lose weight</span><span class="chip">Build muscle</span><span class="chip">Sleep better</span><span class="chip">Manage stress</span>
+        <span class="muted">We'll set your daily plan around this.</span>
+        <span class="go">Continue</span>
+      </div></div>
+      <div class="phone"><div class="notch"><i></i></div><div class="scr">
+        <h6>Snap Meal</h6>
+        <div class="food"><span class="box"></span></div>
+        <p style="margin:8px 0 2px;font-weight:600;font-size:11.5px">Dal tadka + 2 roti</p>
+        <span class="muted">Portion: 1 bowl · edit</span>
+        <div class="macros"><div><b>420</b>kcal</div><div><b>18g</b>protein</div><div><b>58g</b>carbs</div></div>
+        <span class="go">Log meal</span>
+      </div></div>
+      <div class="phone"><div class="notch"><i></i></div><div class="scr">
+        <h6>RightLife Pro</h6>
+        <span class="muted">Everything, one plan</span>
+        <div class="plan"><span class="price">₹299</span><span class="muted">/month · 7-day free trial</span>
+          <ul><li>EatRight + Snap Meal</li><li>MoveRight + wearables</li><li>SleepRight</li><li>ThinkRight</li><li>Weekly health report</li></ul>
+        </div>
+        <span class="go">Start free trial</span>
+      </div></div>
+    </div>
+    <figcaption>Illustrative prototype: goal-based onboarding → Snap Meal → one all-access plan.</figcaption>
+  </figure>
+
+  <section class="cs-sec" id="onboarding">
+    <h2>Onboarding Built Around Time to First Value</h2>
+    <p>Users now pick a goal (lose weight, build muscle, sleep better, manage stress), and that goal decides which modules and first actions they see. A guided first day replaced the open home screen. Asking these questions added steps, so I kept only the ones that changed what the user saw.</p>
+    <p class="insight">Activation = completing onboarding and taking a first meaningful health action within 24 hours. Activation went from ~20% to ~40%.</p>
+  </section>
+
+  <section class="cs-sec" id="habits">
+    <h2>Daily Habit Loops</h2>
+    <ul>
+      <li><b>Snap Meal:</b> AI photo logging, with a step to confirm the portion. Logging a meal dropped from ~20 s to ~5 s. A rough log every day is worth more than a perfect one once a week.</li>
+      <li><b>Wearable integrations:</b> steps, workouts and sleep arrive on their own, so fewer days are left blank.</li>
+      <li><b>Cross-module insights:</b> rules like "poor sleep, so suggest a lighter workout". They're explainable, experts can review them, and they're quick to change. At this scale there wasn't enough data for ML.</li>
+    </ul>
+  </section>
+
+  <div class="stat-band">
+    <div><b>14% → 21%</b><span>DAU/MAU (+50% relative)</span></div>
+    <div><b>12% → 24%</b><span>D7 retention</span></div>
+    <div><b>~20s → ~5s</b><span>to log a meal</span></div>
+  </div>
+  <div class="talk"><span>Working on a similar problem?</span><a href="../../#contact">Let's talk ↗</a></div>
+
+  <section class="cs-sec" id="pricing">
+    <h2>One Plan Instead of Feature Gates</h2>
+    <p>Paying users were already using several pillars, but pricing made them choose modules. I combined cross-feature usage, willingness-to-pay data from the beta, competitor benchmarks and our costs to design one all-access plan at <b>₹299/month</b>. I tested it against the old model for 8 weeks, with the 7-day trial unchanged.</p>
+    <table class="dec">
+      <tr><th>Metric</th><th>Feature-gated → All-access</th></tr>
+      <tr><td>Paid conversion</td><td>12.5% → <span class="hl">16%</span> (+28% relative)</td></tr>
+      <tr><td>ARPPU</td><td>~₹200 → ₹299</td></tr>
+      <tr><td>Revenue per 1,000 activated</td><td>~₹25K → ~₹47.8K (illustrative)</td></tr>
+      <tr><td>Guardrails</td><td>Trial starts, refunds, cancellations, early renewals</td></tr>
+    </table>
+  </section>
+
+  <section class="cs-sec" id="buildbuy">
+    <h2>Build vs Buy: Recipe Intelligence</h2>
+    <p>A vendor quoted <span class="hl">₹28L/yr</span> for a recipe database with weak regional Indian coverage. I proposed building our own. A data science intern and nutrition experts built <b>~5,000 meals</b> in about two months:</p>
+    <ul>
+      <li>Nutrition values come from IFCT and USDA reference data, not from the LLM.</li>
+      <li>LLMs classified cuisine (South Indian, Bengali, Gujarati and more), meal type and diet.</li>
+      <li>Experts reviewed samples.</li>
+    </ul>
+    <p class="insight">First-year cost was ~₹3L, saving ~₹25L. We also own our Indian food data and can keep extending it.</p>
+  </section>
+
+  <section class="cs-sec" id="learned">
+    <h2>What I Learned</h2>
+    <ul class="arrows">
+      <li>Cutting features is a product decision. Dropping live classes and e-commerce freed the team for Snap Meal, onboarding and integrations.</li>
+      <li>Partner-led growth was slower than paid ads, but it brought users with real health intent, so our retention numbers stayed honest.</li>
+      <li>We shipped V2 changes together. Next time I'd keep feature-level holdouts so I can measure each change on its own.</li>
+    </ul>
+  </section>
+
+  <nav class="cs-next" aria-label="Case studies"><a href="../parker/">← Parker</a><a href="../spinny/">Next: Spinny →</a></nav>
+</main>
+</body>
+</html>
