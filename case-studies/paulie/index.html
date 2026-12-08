@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paulie: AI Colleague for Pharma Deck Reviews | Rishabh Sipani</title>
-  <meta name="description" content="How Paulie cut expert review time per pharma deck by about 77%, using multimodal review, verbatim-quote claim checks and a guarded self-learning loop.">
+  <title>Paulie, Rajni and Cavil: AI Colleagues for Expert Services | Rishabh Sipani</title>
+  <meta name="description" content="Three AI agents for Prezent's Expert Services teams cut expert time per deck from about 3 hours to under 40 minutes, close to an 80% reduction.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,52 +16,86 @@
   <div class="cs-top"><span>Case Study</span><a href="../../#cases">← Rishabh Sipani · All work</a></div>
 
   <header class="cs-sec cs-head">
-    <div class="meta"><span><span class="num">01</span>Prezent.ai · Paulie</span><span class="live">LIVE</span></div>
-    <div class="big">~77%</div>
-    <h1>AI Colleague for Pharma Deck Reviews</h1>
+    <div class="meta"><span><span class="num">01</span>Prezent.ai · Paulie, Rajni &amp; Cavil</span><span class="live">LIVE</span></div>
+    <div class="big">~78%</div>
+    <h1>AI Colleagues for Expert Services</h1>
   </header>
   <div class="cs-facts">
     <div><span>Role</span>Product owner &amp; main builder</div>
     <div><span>Company</span>Prezent.ai</div>
-    <div><span>Users</span>~20 US Presentation Experts</div>
+    <div><span>Users</span>~70 experts across 3 teams</div>
     <div><span>Status</span>Live</div>
   </div>
 
   <section class="cs-sec">
     <h2>TL;DR</h2>
     <ul class="arrows">
-      <li>Senior reviewers spent <span class="hl">~65 min</span> per deck reading it and checking each claim against source PDFs by hand.</li>
-      <li>I built <b>8 focused review tools in one hub</b>, started from the client's Zendesk ticket. The flagship is a Claim Verifier the model can't fake.</li>
-      <li>Review time dropped to <span class="hl">~15 min per deck</span>, freeing <b>~62 expert hours a week</b>, worth <span class="hl">~$195K/yr</span>.</li>
+      <li>Three Services teams each spent about <span class="hl">an hour per deck</span> on manual work: medical review, visual QC and stock-asset search.</li>
+      <li>I shipped one focused AI agent per team on a shared platform: <b>Paulie</b>, <b>Rajni</b> and <b>Cavil</b>.</li>
+      <li>Combined expert time per deck dropped from <span class="hl">~3 hrs to under 40 min</span>, freeing ~280 hours a week, worth <span class="hl">~$500K/yr</span>.</li>
     </ul>
   </section>
 
   <section class="cs-sec toc">
     <span class="lbl">On this page</span>
-    <a href="#problem">The Problem</a><a href="#why">Why Not Just Claude</a><a href="#prototype">Prototype</a><a href="#built">What I Built</a><a href="#decisions">Key Decisions</a><a href="#learned">What I'd Do Differently</a>
+    <a href="#problem">The Problem</a><a href="#impact">Before vs After</a><a href="#paulie">Paulie</a><a href="#rajni">Rajni</a><a href="#cavil">Cavil</a><a href="#decisions">Key Decisions</a><a href="#learned">What I'd Do Differently</a>
   </section>
 
   <section class="cs-sec" id="problem">
     <h2>The Problem</h2>
-    <p>Presentation Experts review medical and pharma decks before they go to clients. A Cold Read took <span class="hl">30–40 min</span>. Checking claims meant opening every source PDF to find the number, which took about 30 min more. They're the most expensive, hardest-to-hire people in Services, so their time limited how much pharma work Prezent could take on.</p>
+    <p>Prezent runs Expert Services for 100+ Fortune 2000 biopharma clients: teams who review, redesign and design client decks overnight. Services grew with headcount, so every new client meant more experts doing slow, manual work, and leadership was planning to hire.</p>
+    <p>I sat with three teams, timed their work on real decks, and found the hours in three places. The teams already pasted decks into Claude, but chat couldn't match slides to sources, prove a claim, or search licensed stock libraries.</p>
   </section>
   <div class="quote">
-    <p>"A missed unsupported claim isn't a typo. In pharma, it's a compliance risk."</p>
-    <small>Why we couldn't just make review faster. It also had to be provably right.</small>
+    <p>"Claude chat reads a deck. Our agents do the job around it."</p>
+    <small>Each agent turns a one-hour manual workflow into minutes, with the expert still making the call.</small>
   </div>
 
-  <section class="cs-sec" id="why">
-    <h2>Why Not Just Claude?</h2>
-    <p>The team already pasted decks into Claude. That gave them one long answer to map back to the slides, large decks got cut off, every reviewer wrote their own prompt, and "supported" came with no proof the model had read the source.</p>
-    <p class="insight">Claude is the engine. Paulie is the workflow: ticket context, slide-by-slide findings, house rules built in, and proof for every claim.</p>
+  <section class="cs-sec" id="impact">
+    <h2>Before vs After: Expert Time per Deck</h2>
+    <div class="ba">
+      <div class="ba-row"><span class="ba-name">Paulie<small>medical review</small></span><div class="ba-bars"><i class="before" style="--w:100%">~60 min</i><i class="after" style="--w:25%">~15 min</i></div></div>
+      <div class="ba-row"><span class="ba-name">Rajni<small>visual QC</small></span><div class="ba-bars"><i class="before" style="--w:100%">~60 min</i><i class="after" style="--w:25%">~15 min</i></div></div>
+      <div class="ba-row"><span class="ba-name">Cavil<small>asset search</small></span><div class="ba-bars"><i class="before" style="--w:100%">~60 min</i><i class="after" style="--w:16.7%">&lt;10 min</i></div></div>
+      <div class="ba-row total"><span class="ba-name">Combined<small>per deck</small></span><div class="ba-bars"><i class="before" style="--w:100%">~3 hrs</i><i class="after" style="--w:22%">&lt;40 min</i></div></div>
+    </div>
+    <p class="ba-legend"><span class="sw before"></span>Before <span class="sw after"></span>After · Reduction: 1 − 40/180 ≈ <b>78%</b>, close to 80%</p>
+  </section>
+
+  <div class="stat-band">
+    <div><b>&lt;40 min</b><span>expert time per deck, down from ~3 hrs</span></div>
+    <div><b>~280 hrs</b><span>of expert time freed per week</span></div>
+    <div><b>90%</b><span>weekly repeat usage across all 3 agents</span></div>
+  </div>
+
+  <section class="cs-sec" id="paulie">
+    <h2>Paulie: Review Partner for Pharma Decks</h2>
+    <p><b>Users:</b> ~20 US Presentation Experts. <b>Before:</b> a Cold Read took 30–40 min, and checking claims meant opening every source PDF to find the number. In pharma, a missed unsupported claim is a compliance risk.</p>
+    <ul>
+      <li><b>Cold Read:</b> a slide-by-slide review in three modes: Structure (does the story land), Proofread (is the copy right) and Editorial (tighten and rewrite). It learns from what reviewers accept, edit or dismiss.</li>
+      <li><b>Claim Verifier:</b> every claim is highlighted on its slide with its source side by side. The model must quote the source word for word, and code checks that the quote really exists before a claim counts as supported.</li>
+    </ul>
+    <figure class="diagram" aria-label="Paulie agent workflow">
+      <figcaption>Paulie workflow</figcaption>
+      <ol class="flow">
+        <li><span class="k human">Input</span><b>Zendesk ticket + deck</b>Client brief and source PDFs</li>
+        <li><span class="k llm">LLM</span><b>Cold Read</b>Structure, proofread, editorial findings per slide</li>
+        <li><span class="k code">Retrieve</span><b>Find evidence</b>Hybrid search + numeric index over sources</li>
+        <li><span class="k llm">LLM</span><b>Quote the source</b>Verbatim quote for each claim</li>
+        <li><span class="k code">Code</span><b>Check the quote</b>Substring match, then a separate support judgement</li>
+        <li><span class="k human">Expert</span><b>Accept · edit · dismiss</b>Findings highlighted on the slide</li>
+      </ol>
+      <p class="loop">↻ Feedback becomes short, scoped lessons for the next Cold Read, with a lead's approval and hard caps.</p>
+    </figure>
+    <p class="result"><b>Result:</b> ~65 min → ~15 min of review per deck (Cold Read ~35 → 10, claim checks ~30 → 5).</p>
   </section>
 
   <figure class="proto" id="prototype">
     <div class="mock browser paulie" role="img" aria-label="Mockup of Paulie's Claim Verifier. A slide in the middle has one verified claim highlighted green and one unsupported claim highlighted red. A findings panel on the right shows the source quote and page citation, with accept, edit and dismiss buttons.">
       <div class="bar"><i></i><i></i><i></i><span class="url">paulie · Claim Verifier</span></div>
       <div class="toolbar">
-        <span class="tab">Cold Read</span><span class="tab on">Claim Verifier</span><span class="tab">Medical Editor</span><span class="tab">MLR Review</span><span class="tab">Condenser</span>
-        <span class="pill blue ticket">Ticket #48213 · 3 tools suggested</span>
+        <span class="tab">Cold Read</span><span class="tab on">Claim Verifier</span>
+        <span class="pill blue ticket">Ticket #48213 · 2 tools suggested</span>
       </div>
       <div class="body">
         <div class="rail"><div></div><div class="on flag"></div><div></div><div class="flag"></div><div></div><div></div><div></div></div>
@@ -87,58 +121,67 @@
           </div>
           <div class="finding">
             <span class="pill warn">Lesson applied</span>
-            <p style="margin:4px 0" class="muted">"Don't flag em dashes in speaker notes" · approved by the lead reviewer</p>
+            <p style="margin:4px 0" class="muted">"Don't flag dashes in speaker notes" · approved by the lead reviewer</p>
           </div>
         </div>
       </div>
     </div>
-    <figcaption>Illustrative prototype: each claim is highlighted on its slide, with its source quote and page citation beside it. No client data.</figcaption>
+    <figcaption>Illustrative prototype of Paulie's Claim Verifier: each claim sits beside its source quote and page. No client data.</figcaption>
   </figure>
 
-  <section class="cs-sec" id="built">
-    <h2>What I Built</h2>
+  <section class="cs-sec" id="rajni">
+    <h2>Rajni: QC Partner for Redesigned Decks</h2>
+    <p><b>Users:</b> ~30 Visual Services reviewers in India, who redesign client decks overnight. <b>Before:</b> QC meant comparing a 60-slide redesign against the client's original side by side, about an hour per deck, and quality depended on who was on shift.</p>
     <ul>
-      <li><b>A review hub with 8 tools:</b> Cold Read (Structure, Proofread, Editorial), Medical Editor (AMA 11th or the client's style guide), MLR pre-screen, Claim Verifier, Poster Review, Summarizer, Condenser and Sanitization. Paulie reads the Zendesk ticket and suggests which ones to run.</li>
-      <li><b>Multimodal reading:</b> it renders every slide and reads the image and the text together. Decks of 100+ slides are processed in batches.</li>
-      <li><b>A two-pass Claim Verifier:</b>
-        <ol>
-          <li>Hybrid search (embeddings or BM25) plus a <b>numeric index</b> of every number on every page finds candidate passages.</li>
-          <li>The model must return a verbatim quote, and a substring check in code confirms it exists.</li>
-          <li>A separate call judges whether the quote supports the claim.</li>
-        </ol>
-      </li>
-      <li><b>A self-learning loop:</b> each accept, edit or dismiss is weighted and turned into a short, scoped lesson. A lead's lessons apply to everyone; anyone else's need a lead's approval or the same feedback from a second reviewer.</li>
-      <li><b>A Timesheet inside the tool:</b> you can't prove time saved without tracking time.</li>
+      <li>Matches every redesigned slide to its source, then runs <b>code checks for facts</b> (numbers, fonts, positions, leftover comments) and <b>AI checks for judgement</b> (meaning, design options, icons and images).</li>
+      <li>Highlights each finding on the slide; the reviewer accepts or dismisses, then exports an annotated deck for the designers.</li>
+      <li>v1 rendered every slide before showing anything and lost to pasting decks into Claude. I rebuilt it text-first, so findings stream in within seconds.</li>
     </ul>
+    <p class="result"><b>Result:</b> ~60 min → ~15 min of QC per deck. On a benchmark deck, ~200 noisy cards became 4 real findings.</p>
   </section>
 
-  <div class="stat-band">
-    <div><b>~65 → ~15</b><span>minutes of review per deck</span></div>
-    <div><b>~62.5 hrs</b><span>of expert time freed per week</span></div>
-    <div><b>~$2</b><span>AI cost per run</span></div>
-  </div>
-  <div class="talk"><span>Working on a similar problem?</span><a href="../../#contact">Let's talk ↗</a></div>
+  <section class="cs-sec" id="cavil">
+    <h2>Cavil: Visual Asset Discovery for Designers</h2>
+    <p><b>Users:</b> ~20 US designers. <b>Before:</b> designers asked Claude for keywords, searched Adobe Stock and Freepik slide by slide, and judged every result by eye. About an hour per deck of expensive design time.</p>
+    <ul>
+      <li>Reads each slide as an image, writes keywords, searches both licensed libraries at once, and ranks every candidate by how well it fits the slide, with a plain-English reason.</li>
+      <li>Learns the team's taste from thumbs up, thumbs down and comments, and blocks assets the team keeps rejecting.</li>
+    </ul>
+    <figure class="diagram" aria-label="Cavil agent workflow">
+      <figcaption>Cavil workflow</figcaption>
+      <ol class="flow">
+        <li><span class="k human">Input</span><b>Deck upload</b>Each slide read as an image</li>
+        <li><span class="k llm">LLM</span><b>Keywords</b>Message, objective and audience into search terms</li>
+        <li><span class="k code">Retrieve</span><b>Adobe Stock + Freepik</b>Searched together, merged and de-duplicated</li>
+        <li><span class="k code">Code</span><b>Quick rank</b>Cheap scoring for recall, capped per creator</li>
+        <li><span class="k llm">Vision</span><b>Re-rank</b>Scores slide fit 0–3 with a reason</li>
+        <li><span class="k human">Designer</span><b>Pick &amp; export</b>Thumbs up or down on results</li>
+      </ol>
+      <p class="loop">↻ Feedback becomes learned preferences and a blocklist for the next search, kept in a fenced, capped prompt block.</p>
+    </figure>
+    <p class="result"><b>Result:</b> ~60 min → under 10 min to final assets per deck, the largest share of the hours saved.</p>
+  </section>
 
   <section class="cs-sec" id="decisions">
     <h2>Key Decisions</h2>
     <table class="dec">
       <tr><th>Decision</th><th>Choice and why</th></tr>
-      <tr><td>One button vs focused tools</td><td>8 focused tools. Reviewers trust a tool they can predict, and each tool can be evaluated on its own.</td></tr>
-      <tr><td>Fine-tuning vs prompt lessons</td><td>Lessons. ~20 users don't produce enough data to fine-tune. Lessons work instantly and are explainable and reversible.</td></tr>
-      <tr><td>Who decides</td><td>The reviewer, always. Pharma "author decision" traps are flagged, never auto-fixed.</td></tr>
-      <tr><td>Guardrails on learning</td><td>Lessons take at most ~10% of the prompt, never hide high-severity findings, and hide at most 30% of findings.</td></tr>
-      <tr><td>Model use</td><td>Named model slots per feature, switchable without a deploy. Quick, Balanced and Thorough modes map to Haiku, Sonnet and Opus.</td></tr>
+      <tr><td>One assistant vs three agents</td><td>Three. Each team has its own job, quality bar and metric. They share one platform for sign-in, analytics, cost tracking and the Zendesk integration.</td></tr>
+      <tr><td>Code vs LLM</td><td>Code for facts (diffs, fonts, quote checks), the model for judgement (meaning, fit, tone). The model never does what code can prove.</td></tr>
+      <tr><td>Speed vs completeness</td><td>Speed. If a tool is slower than the workaround, quality doesn't matter. Results stream in; slow steps run last.</td></tr>
+      <tr><td>Fine-tuning vs learned lessons</td><td>Lessons. ~20 users per team don't produce enough data to fine-tune. Lessons work instantly, are reversible, and are capped so they never hide high-severity findings.</td></tr>
+      <tr><td>Cheap vs expensive ranking</td><td>Both. Cheap retrieval for recall, then a vision model re-scores only the shortlist for precision.</td></tr>
     </table>
   </section>
 
   <section class="cs-sec" id="learned">
     <h2>What I'd Do Differently</h2>
     <ul class="arrows">
-      <li>Instrument the baseline and the dismiss rate on day one. Our analytics showed zero for weeks because every event was silently rejected.</li>
-      <li>Load-test with the largest real decks early. Decks over 200 MB and over 100 slides broke the first version.</li>
-      <li>Keep a holdout running to prove the learning loop makes Paulie more accurate, not just quieter.</li>
+      <li>Instrument the before-times on day one. The baselines came from team leads and shadowing, which is the weakest part of the numbers.</li>
+      <li>Build the regression harness before v1. Rajni's came in month five.</li>
+      <li>Benchmark against "just use Claude" before launch, not after users quietly stick with it.</li>
     </ul>
-    <p style="margin-top:14px">My role: I wrote the PRD, designed the self-learning loop, and wrote about 100 PRs with Claude Code. Engineering reviewed PRs and ran the infrastructure. The lead reviewers were my design partners.</p>
+    <p style="margin-top:14px">My role: I found and sized the bottlenecks, wrote the PRDs, and built most of the code with Claude Code (about 100 PRs on Paulie and 90 on Rajni) and Replit (Cavil). Engineering reviewed PRs and ran the infrastructure. Team leads set the quality bar and tested every release on real decks.</p>
   </section>
 
   <nav class="cs-next" aria-label="Case studies"><a href="../../#cases">← All work</a><a href="../parker/">Next: Parker →</a></nav>

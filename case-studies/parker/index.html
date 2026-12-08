@@ -91,6 +91,29 @@ WHERE feature = 'ai_builder' AND is_internal = false
       <li><b>Release notes as a pipeline:</b> an LLM reads each ticket's status and comments. Code holds the structure, link formats, character limits and the removal of ticket IDs.</li>
       <li><b>Pulse:</b> a daily digest of declining accounts and top customer issues. Priority is a code rule (a >$1M ARR account, or 5+ companies), not an LLM score.</li>
     </ul>
+    <figure class="diagram" aria-label="Parker knowledge RAG workflow">
+      <figcaption>Knowledge RAG workflow</figcaption>
+      <ol class="flow">
+        <li><span class="k code">Sync</span><b>Ingest docs</b>Twice a day, PII scrubbed</li>
+        <li><span class="k code">Index</span><b>Chunk &amp; embed</b>~300-token chunks, dense + sparse, in Qdrant</li>
+        <li><span class="k llm">LLM</span><b>Rewrite query</b>HyDE for vague questions</li>
+        <li><span class="k code">Retrieve</span><b>Hybrid search</b>Access level enforced, fails closed</li>
+        <li><span class="k code">Code</span><b>Rank</b>0.65 similarity · 0.15 recency · 0.2 authority</li>
+        <li><span class="k llm">LLM</span><b>Cited answer</b>Every claim links to its source</li>
+      </ol>
+    </figure>
+    <figure class="diagram" aria-label="Parker text-to-SQL workflow">
+      <figcaption>Text-to-SQL workflow</figcaption>
+      <ol class="flow">
+        <li><span class="k human">User</span><b>Data question</b>Asked in plain English</li>
+        <li><span class="k llm">Router</span><b>Pick the skill</b>≥0.6 runs it, 0.4–0.6 asks to confirm</li>
+        <li><span class="k llm">LLM</span><b>Write SQL</b>Sees allowlisted tables only</li>
+        <li><span class="k code">Guard</span><b>Validate</b>sqlglot allows a single SELECT</li>
+        <li><span class="k code">Run</span><b>Read-only query</b>Forced LIMIT and timeout</li>
+        <li><span class="k human">Answer</span><b>Result + SQL</b>The query is always shown</li>
+      </ol>
+      <p class="loop">If the data is missing, code writes the reply. The model never invents a number.</p>
+    </figure>
   </section>
 
   <div class="stat-band">
