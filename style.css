@@ -152,6 +152,7 @@ section.block { padding: 88px 0; border-top: 1px solid rgba(201, 178, 255, .06);
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .contact h2 { font-family: var(--fd); font-size: clamp(64px, 10vw, 128px); line-height: .92; color: var(--s); margin: 0; letter-spacing: -0.04em; }
 .contact h2 span { display: block; }
+.open-to { margin: 28px 0 0; max-width: 460px; color: var(--t2); font-size: 18px; line-height: 1.6; }
 .links-list { display: flex; flex-direction: column; gap: 12px; }
 .links-list a { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--t1); text-decoration: none; font-weight: 500; }
 .links-list a:hover { border-color: var(--bhi); }
