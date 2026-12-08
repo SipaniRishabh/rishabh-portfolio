@@ -104,9 +104,7 @@ section.block { padding: 88px 0; border-top: 1px solid rgba(201, 178, 255, .06);
 .about h2 { font-family: var(--fd); font-size: clamp(26px, 3vw, 34px); color: var(--t1); line-height: 1.25; margin: 0 0 22px; font-weight: 600; display: inline-block; padding-bottom: 10px; border-bottom: 2px solid; border-image: linear-gradient(90deg, var(--s), var(--pink), transparent) 1; }
 .about p { font-size: 15.5px; }
 .arch { justify-self: center; width: 280px; height: 340px; border-radius: 140px 140px 14px 14px; border: 1px solid var(--bhi); background: radial-gradient(circle at 50% 35%, rgba(157, 134, 255, .35), transparent 60%), var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; box-shadow: 0 0 80px -20px rgba(157, 134, 255, .5); }
-.arch .mono { font-family: var(--fd); font-size: 84px; font-weight: 700; color: var(--t1); letter-spacing: -0.05em; }
-.arch .mono span { color: var(--s); }
-.arch small { color: var(--t3); letter-spacing: .16em; text-transform: uppercase; font-size: 11px; }
+.arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: inherit; }
 .arch .badge { position: absolute; right: -14px; bottom: 26px; background: var(--s); color: #120c26; font-weight: 700; font-size: 11px; padding: 5px 9px; border-radius: 6px; letter-spacing: .08em; }
 
 /* Case cards */
@@ -152,12 +150,13 @@ section.block { padding: 88px 0; border-top: 1px solid rgba(201, 178, 255, .06);
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .contact h2 { font-family: var(--fd); font-size: clamp(64px, 10vw, 128px); line-height: .92; color: var(--s); margin: 0; letter-spacing: -0.04em; }
 .contact h2 span { display: block; }
+.open-to { margin: 28px 0 0; max-width: 460px; color: var(--t2); font-size: 18px; line-height: 1.6; }
 .links-list { display: flex; flex-direction: column; gap: 12px; }
 .links-list a { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--t1); text-decoration: none; font-weight: 500; }
 .links-list a:hover { border-color: var(--bhi); }
 .links-list i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--s-dim); font-style: normal; color: var(--s); font-size: 13px; font-weight: 700; }
 .links-list a::after { content: "↗"; margin-left: auto; color: var(--t3); }
-footer { padding: 32px 0 48px; color: var(--t3); font-size: 13px; border-top: 1px solid var(--border); }
+footer { padding: 40px 0 56px; color: var(--t3); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; border-top: 1px solid var(--border); }
 
 /* ---------- Case study page ---------- */
 .cs-shell { max-width: 880px; margin: 32px auto 80px; background: var(--card-solid); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
