@@ -158,7 +158,7 @@ section.block { padding: 88px 0; border-top: 1px solid rgba(201, 178, 255, .06);
 .links-list a:hover { border-color: var(--bhi); }
 .links-list i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--s-dim); font-style: normal; color: var(--s); font-size: 13px; font-weight: 700; }
 .links-list a::after { content: "↗"; margin-left: auto; color: var(--t3); }
-footer { padding: 32px 0 48px; color: var(--t3); font-size: 13px; border-top: 1px solid var(--border); }
+footer { padding: 40px 0 56px; color: var(--t3); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; border-top: 1px solid var(--border); }
 
 /* ---------- Case study page ---------- */
 .cs-shell { max-width: 880px; margin: 32px auto 80px; background: var(--card-solid); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
