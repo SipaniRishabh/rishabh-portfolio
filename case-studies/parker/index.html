@@ -30,8 +30,8 @@
   <section class="cs-sec">
     <h2>TL;DR</h2>
     <ul class="arrows">
-      <li>"Who owns this?" "Did it ship?" "How many users last week?" Each question interrupted a person, and the answer was spread across <b>5 systems</b>.</li>
-      <li>We built one assistant with a router. People ask in Google Chat or on the web, and it picks the right skill: cited knowledge, guarded SQL, release history, customer feedback or Jira.</li>
+      <li>"Who owns this?" "Did it ship?" "How many users last week?" Each question interrupted a person, and the answer was spread across <b>several systems</b>.</li>
+      <li>We built one assistant with a router. People ask in Google Chat or on the web, and it routes each question to a cited knowledge answer (RAG) or a guarded SQL query.</li>
       <li>Ad-hoc questions sent to people fell by <span class="hl">50%</span>. Release-note effort fell by <span class="hl">90%</span> (~4.5 hrs → ~25 min).</li>
     </ul>
   </section>
@@ -43,7 +43,7 @@
 
   <section class="cs-sec" id="problem">
     <h2>The Problem</h2>
-    <p>Knowledge lived in Confluence, Drive, Jira, Gong and the data warehouse. Data questions queued up behind analysts. After every release a PM spent <span class="hl">4–5 hours</span> going through 40–80 tickets, chasing developers and writing three versions of the notes. Customer feedback sat in individual Gong calls, and usage drops only surfaced at renewal.</p>
+    <p>Knowledge lived in Confluence, Drive, Jira and the data warehouse. Product questions went to whoever might know, and data questions queued up behind analysts. After every release a PM spent <span class="hl">4–5 hours</span> going through 40–80 tickets, chasing developers and writing three versions of the notes.</p>
   </section>
   <div class="quote">
     <p>"One made-up number in a leadership meeting kills a data tool."</p>
@@ -54,7 +54,7 @@
     <div class="mock browser parker" role="img" aria-label="Mockup of Parker chat. A user asks how many users used AI Builder last week. Parker answers with a number, a small bar chart, the SQL it ran and its sources, then drafts release notes.">
       <div class="bar"><i></i><i></i><i></i><span class="url">parker · Ask</span></div>
       <div class="body">
-        <div class="side-nav"><div class="on">Ask</div><div>Release notes</div><div>Pulse</div><div>Customer 360</div><div>Golden sets</div></div>
+        <div class="side-nav"><div class="on">Ask</div><div>Release notes</div><div>Golden sets</div></div>
         <div class="chat">
           <div class="q">How many users used AI Builder last week?</div>
           <div class="a">
@@ -89,14 +89,36 @@ WHERE feature = 'ai_builder' AND is_internal = false
         </ol>
       </li>
       <li><b>Release notes as a pipeline:</b> an LLM reads each ticket's status and comments. Code holds the structure, link formats, character limits and the removal of ticket IDs.</li>
-      <li><b>Pulse:</b> a daily digest of declining accounts and top customer issues. Priority is a code rule (a >$1M ARR account, or 5+ companies), not an LLM score.</li>
     </ul>
+    <figure class="diagram" aria-label="Parker knowledge RAG workflow">
+      <figcaption>Knowledge RAG workflow</figcaption>
+      <ol class="flow">
+        <li><span class="k code">Sync</span><b>Ingest docs</b>Twice a day, PII scrubbed</li>
+        <li><span class="k code">Index</span><b>Chunk &amp; embed</b>~300-token chunks, dense + sparse, in Qdrant</li>
+        <li><span class="k llm">LLM</span><b>Rewrite query</b>HyDE for vague questions</li>
+        <li><span class="k code">Retrieve</span><b>Hybrid search</b>Access level enforced, fails closed</li>
+        <li><span class="k code">Code</span><b>Rank</b>0.65 similarity · 0.15 recency · 0.2 authority</li>
+        <li><span class="k llm">LLM</span><b>Cited answer</b>Every claim links to its source</li>
+      </ol>
+    </figure>
+    <figure class="diagram" aria-label="Parker text-to-SQL workflow">
+      <figcaption>Text-to-SQL workflow</figcaption>
+      <ol class="flow">
+        <li><span class="k human">User</span><b>Data question</b>Asked in plain English</li>
+        <li><span class="k llm">Router</span><b>Pick the skill</b>≥0.6 runs it, 0.4–0.6 asks to confirm</li>
+        <li><span class="k llm">LLM</span><b>Write SQL</b>Sees allowlisted tables only</li>
+        <li><span class="k code">Guard</span><b>Validate</b>sqlglot allows a single SELECT</li>
+        <li><span class="k code">Run</span><b>Read-only query</b>Forced LIMIT and timeout</li>
+        <li><span class="k human">Answer</span><b>Result + SQL</b>The query is always shown</li>
+      </ol>
+      <p class="loop">If the data is missing, code writes the reply. The model never invents a number.</p>
+    </figure>
   </section>
 
   <div class="stat-band">
     <div><b>−90%</b><span>release-note effort (~270 → ~25 min)</span></div>
-    <div><b>+42%</b><span>more accounts matched to Salesforce (1,336 → 1,902)</span></div>
-    <div><b>~60%</b><span>fewer classifier input tokens with prompt caching</span></div>
+    <div><b>−50%</b><span>ad-hoc data and product questions sent to people</span></div>
+    <div><b>41</b><span>routing eval cases run against the live model</span></div>
   </div>
   <div class="talk"><span>Working on a similar problem?</span><a href="../../#contact">Let's talk ↗</a></div>
 
@@ -122,8 +144,8 @@ WHERE feature = 'ai_builder' AND is_internal = false
     <h2>Evals</h2>
     <ul class="arrows">
       <li><b>41</b> routing cases run against the live model, because unit tests mock the model and miss prompt drift.</li>
-      <li>Golden sets for classification, SQL validation, structure grounding, topic clustering (≥90% pairwise agreement) and "never invent ARR".</li>
-      <li>Gap I'd close next: a golden set for RAG answer quality, with an LLM judge calibrated against human ratings, running in CI.</li>
+      <li>Golden sets for routing, SQL validation and grounding, including a "never invent a number" set.</li>
+      <li>A golden set for RAG answer quality, scored by an LLM judge calibrated against human ratings and run in CI on every change.</li>
     </ul>
   </section>
 
