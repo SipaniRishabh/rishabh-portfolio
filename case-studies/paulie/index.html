@@ -38,7 +38,7 @@
 
   <section class="cs-sec toc">
     <span class="lbl">On this page</span>
-    <a href="#problem">The Problem</a><a href="#impact">Before vs After</a><a href="#paulie">Paulie</a><a href="#rajni">Rajni</a><a href="#cavil">Cavil</a><a href="#decisions">Key Decisions</a><a href="#learned">What I'd Do Differently</a>
+    <a href="#problem">The Problem</a><a href="#impact">Before vs After</a><a href="#paulie">Paulie</a><a href="#rajni">Rajni</a><a href="#cavil">Cavil</a><a href="#learning">Self-Learning</a><a href="#evals">Evals</a><a href="#decisions">Key Decisions</a><a href="#learned">What I'd Do Differently</a>
   </section>
 
   <section class="cs-sec" id="problem">
@@ -161,6 +161,33 @@
     </figure>
     <p class="result"><b>Result:</b> ~60 min → under 10 min to final assets per deck, the largest share of the hours saved.</p>
   </section>
+
+  <section class="cs-sec" id="learning">
+    <h2>Self-Learning Feedback Loops</h2>
+    <p>All three agents treat expert feedback as evidence, not instructions. Every accept, dismiss or thumbs vote is logged, turned into a short and capped rule, and applied on the next run. The production prompt itself is never edited.</p>
+    <table class="dec">
+      <tr><th>Agent</th><th>How it learns</th></tr>
+      <tr><td>Paulie</td><td>Each accept, edit or dismiss is weighted and turned into a scoped lesson. A lead's lessons apply to everyone; anyone else's need a lead's approval or the same feedback from a second reviewer. Lessons take at most ~10% of the prompt, never hide high-severity findings, and hide at most 30% of a run's findings.</td></tr>
+      <tr><td>Rajni</td><td>Reviewers accept or dismiss every finding and report misses. Patterns reviewers keep dismissing are added as per-client "expected change" rules, and every reported miss becomes a new check and a regression case, with no deploy needed for rule changes.</td></tr>
+      <tr><td>Cavil</td><td>Thumbs up, thumbs down and comments like "too literal" become learned preferences in a fenced prompt block (capped at 12 per side). Assets the team keeps rejecting are blocklisted.</td></tr>
+    </table>
+  </section>
+
+  <section class="cs-sec" id="evals">
+    <h2>Evals</h2>
+    <ul class="arrows">
+      <li><b>Code checks on every run:</b> Paulie's quotes must exist word for word in the source, with numbers allowed within 2% relative error. Rajni computes diffs, fonts and positions in code, so the model never judges what code can prove.</li>
+      <li><b>Regression harness:</b> Rajni runs must-appear and must-not-appear cases on 6 real, reviewed deck pairs plus 72 unit tests before every change.</li>
+      <li><b>Benchmark against the workaround:</b> the Visual Services team ran Rajni against plain Claude on a 101-slide deck. Claude missed the structural, typography and link issues Rajni caught.</li>
+      <li><b>Online quality signals:</b> dismiss rate as a precision proxy, missed-issue reports as a recall proxy, and export rate. A built-in holdout proves the learning loop makes the agents more accurate, not just quieter.</li>
+    </ul>
+  </section>
+
+  <div class="stat-band">
+    <div><b>~98%</b><span>fewer false-alarm cards on the benchmark deck (~200 → 4 real issues)</span></div>
+    <div><b>100%</b><span>of wrong slide matches blocked on 6 reviewed deck pairs (calibrated cut-off)</span></div>
+    <div><b>72 + 6</b><span>unit tests and real deck-pair regression cases before every release</span></div>
+  </div>
 
   <section class="cs-sec" id="decisions">
     <h2>Key Decisions</h2>
