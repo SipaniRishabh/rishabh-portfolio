@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spinny: Seller Self-Inspection | Rishabh Sipani</title>
-  <meta name="description" content="How a guided seller self-inspection flow cut Spinny's used-car procurement turnaround by 2 days and raised car acquisitions by 18%.">
+  <meta name="description" content="How replacing the first doorstep inspection with a seller self-inspection questionnaire cut Spinny's used-car procurement turnaround by 2 days and raised car acquisitions by 18%.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,31 +23,32 @@
   <div class="cs-facts">
     <div><span>Role</span>Associate Product Manager</div>
     <div><span>Company</span>Spinny</div>
-    <div><span>Partners</span>Ops and Pricing teams</div>
-    <div><span>Status</span>Live</div>
+    <div><span>Partners</span>Pricing, Inspection/Ops, Engineering</div>
+    <div><span>Status</span>Live, hybrid with offline inspection</div>
   </div>
 
   <section class="cs-sec">
     <h2>TL;DR</h2>
     <ul class="arrows">
-      <li>Supply is the constraint for a used-car retailer. Sellers had to wait for an inspector visit before getting a firm price.</li>
-      <li>I launched a guided flow where sellers inspect their own car: fixed photo angles, structured questions and a price range.</li>
-      <li>Procurement turnaround dropped by <span class="hl">2 days</span>, and car acquisitions rose <span class="hl">18%</span>, with no extra inspectors.</li>
+      <li>Buying a car from a seller took two doorstep inspections and about 7–8 days. Every day of waiting was a chance to lose the car to another buyer.</li>
+      <li>I replaced the first inspection with a structured self-inspection questionnaire that produces an indicative offer. The final physical check before payment stayed.</li>
+      <li>Procurement turnaround dropped by <span class="hl">2 days</span> and cars acquired rose <span class="hl">18%</span>. At rollout we kept offline inspection as an option for sellers the form didn't suit.</li>
     </ul>
   </section>
 
   <section class="cs-sec toc">
     <span class="lbl">On this page</span>
-    <a href="#problem">The Problem</a><a href="#options">Options</a><a href="#prototype">Prototype</a><a href="#built">What We Launched</a><a href="#tradeoffs">Trade-offs</a>
+    <a href="#problem">The Problem</a><a href="#options">Options</a><a href="#design">Designing It</a><a href="#prototype">Prototype</a><a href="#built">What We Launched</a><a href="#rollout">Rollout</a><a href="#tradeoffs">Trade-offs</a>
   </section>
 
   <section class="cs-sec" id="problem">
     <h2>The Problem</h2>
-    <p>To sell to Spinny, a seller booked an inspection and waited for a slot. Every day of waiting gave competitors a chance to buy the car first, and inspector capacity was expensive and limited.</p>
+    <p>For a used-car retailer, no procurement means no inventory, and no inventory means no sales. Spinny's journey went: seller lead → inspector visits and quotes → seller negotiates and accepts → second physical verification → payment and handover. That took about 7–8 days end to end.</p>
+    <p>When I broke the journey into stages, the delay wasn't the inspection itself. It was coordinating a person to travel to the seller, find a slot, inspect, and hand off to Pricing. We were spending our most expensive capacity before we knew whether the seller would take our price, and growing supply meant hiring inspectors one for one.</p>
   </section>
   <div class="quote">
-    <p>"No cars, no sales. Every day a seller waits is a day they can sell somewhere else."</p>
-    <small>Why turnaround time was the metric that mattered.</small>
+    <p>"We were spending expensive inspection capacity on sellers before we knew whether they would sell at our price."</p>
+    <small>The insight that reframed the problem: remove the first visit rather than schedule it faster.</small>
   </div>
 
   <section class="cs-sec" id="options">
@@ -55,64 +56,89 @@
     <table class="dec">
       <tr><th>Option</th><th>Verdict</th></tr>
       <tr><td>Hire more inspectors</td><td>Rejected. Cost grows with every car, and sellers still wait.</td></tr>
-      <tr><td>Faster scheduling</td><td>Only partly cuts the wait.</td></tr>
-      <tr><td>Seller self-inspection</td><td><span class="hl">Chosen.</span> Sellers start right away, at any time, with no extra headcount. The risk is inaccurate self-reports, so we built controls for it.</td></tr>
+      <tr><td>Faster scheduling</td><td>Rejected. It trims the wait but keeps the physical dependency.</td></tr>
+      <tr><td>Seller self-inspection</td><td><span class="hl">Chosen.</span> Sellers start immediately, with no extra headcount. The risk is inaccurate self-reports, so the final physical check stayed.</td></tr>
     </table>
   </section>
 
+  <section class="cs-sec" id="design">
+    <h2>Designing the Questionnaire</h2>
+    <p>I didn't write the questions alone, and I didn't take a list from Pricing either. I ran workshops with Pricing (what moves a car's value) and Inspection (which defects matter and which sellers miss), then sorted every inspection item into three groups:</p>
+    <ul>
+      <li><b>Already known</b> from the registration number or vehicle database: prefilled, never asked.</li>
+      <li><b>Seller can answer reliably</b>: mileage, owners, accident history, service records, tyres and battery, loans and challans.</li>
+      <li><b>Only an inspector can verify</b>: left to the final physical check.</li>
+    </ul>
+    <p>Questions were structured choices, not free text, and one per screen. Critical items (major accident, engine trouble, legal issues) were mandatory, minor wear was optional, and many questions had a "Not sure" option. An honest "Not sure" is more useful than a confident wrong answer, so it triggered more conservative pricing or manual review. The questionnaire collected the inputs, and Pricing owned the valuation logic that turned them into an offer.</p>
+  </section>
+
   <figure class="proto" id="prototype">
-    <div class="mock phones" role="img" aria-label="Two phone mockups of Spinny self-inspection: a grid of required photo angles with four done, then condition questions followed by an estimated price range.">
+    <div class="mock phones" role="img" aria-label="Two phone mockups of Spinny self-inspection: a single multiple-choice question about odometer reading, then a summary of answers with an indicative offer subject to final inspection.">
       <div class="phone"><div class="notch"><i></i></div><div class="scr">
-        <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-        <h6>Photograph your car</h6>
-        <span class="muted">Follow the outline. Good light helps.</span>
-        <div class="angles" style="margin-top:8px">
-          <div class="done">Front</div><div class="done">Rear</div><div class="done">Left</div>
-          <div class="done">Right</div><div>Odometer</div><div>Interior</div>
-        </div>
-        <span class="go">Next: Odometer</span>
+        <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+        <span class="muted">Question 1 of 8 · Vehicle details</span>
+        <h6>What is the odometer reading?</h6>
+        <div class="q-row"><span>Below 20,000 km</span><b>○</b></div>
+        <div class="q-row"><span>20,000–40,000 km</span><b>●</b></div>
+        <div class="q-row"><span>40,000–60,000 km</span><b>○</b></div>
+        <div class="q-row"><span>60,000–1,00,000 km</span><b>○</b></div>
+        <div class="q-row"><span>Not sure</span><b>○</b></div>
+        <span class="go">Next</span>
       </div></div>
       <div class="phone"><div class="notch"><i></i></div><div class="scr">
         <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-        <h6>A few quick questions</h6>
-        <div class="q-row"><span>Any accident repairs?</span><b>No</b></div>
+        <h6>Your answers</h6>
+        <div class="q-row"><span>Accident repairs?</span><b>No</b></div>
         <div class="q-row"><span>Owners</span><b>1st</b></div>
-        <div class="q-row"><span>Service records</span><b>Yes</b></div>
-        <div class="q-row"><span>Tyre condition</span><b>Good</b></div>
-        <div class="offer"><span class="muted">Your estimated price</span><b>₹4.6L – ₹4.9L</b><span class="muted">Final price after a quick check at pickup</span></div>
-        <span class="go">Book pickup</span>
+        <div class="q-row"><span>Engine or gearbox issues?</span><b>No</b></div>
+        <div class="q-row"><span>Loan on car?</span><b>No</b></div>
+        <div class="offer"><span class="muted">Indicative offer</span><b>₹5.5L</b><span class="muted">Final price after inspection at pickup</span></div>
+        <span class="go">Accept and book pickup</span>
       </div></div>
     </div>
-    <figcaption>Illustrative prototype: guided photos → structured questions → a price range.</figcaption>
+    <figcaption>Illustrative prototype: one structured question per screen, then an indicative offer that is subject to the final check.</figcaption>
   </figure>
 
   <section class="cs-sec" id="built">
     <h2>What We Launched</h2>
     <ul>
-      <li><b>Guided photos</b> from fixed angles, so pricing gets consistent inputs.</li>
-      <li><b>Structured condition questions</b> instead of free text, so answers map straight into the pricing logic.</li>
-      <li><b>A price range, not a fixed number</b>, followed by a physical check before payment.</li>
-      <li><b>A guardrail metric:</b> how often the price changed at pickup, tracked alongside turnaround time and the number of cars acquired.</li>
+      <li><b>A structured self-inspection questionnaire</b> covering mileage, exterior, accident history, mechanical issues, tyres and battery, ownership, service history and documents.</li>
+      <li><b>Prefilled vehicle details</b> from the registration number, a progress bar, save and resume, and a mobile-first layout to keep drop-off low.</li>
+      <li><b>An indicative offer, not a guaranteed one</b>, generated by Pricing's logic from the answers.</li>
+      <li><b>The final physical inspection kept</b> before payment. Any material discrepancy triggered repricing or rejection under a policy agreed in advance.</li>
+      <li><b>Metrics beyond adoption:</b> price acceptance, cars acquired and turnaround, with price-revision rate, inspection rejections and refurbishment cost as guardrails. Faster buying is no win if we buy at the wrong price.</li>
     </ul>
   </section>
 
   <div class="stat-band">
     <div><b>−2 days</b><span>procurement turnaround</span></div>
     <div><b>+18%</b><span>cars acquired</span></div>
-    <div><b>0</b><span>extra inspectors needed to scale</span></div>
+    <div><b>2 → 1</b><span>inspector visits on the self-inspection path</span></div>
   </div>
   <div class="talk"><span>Working on a similar problem?</span><a href="../../#contact">Let's talk ↗</a></div>
+
+  <section class="cs-sec" id="rollout">
+    <h2>Rollout: Digital Isn't the Goal</h2>
+    <p>After rollout, a sizeable group of sellers never interacted with the form. They weren't uninterested in selling. They were mostly less tech-savvy individual sellers and dealerships, who were used to an inspector coming out.</p>
+    <p>Forcing everyone through the questionnaire would have cost us good supply, so we went hybrid. Sellers comfortable with the form got the fast self-inspection path. Others could still book an inspector. Both paths fed the same final verification and procurement.</p>
+    <table class="dec">
+      <tr><th>Path</th><th>Who it serves</th></tr>
+      <tr><td>Self-inspection</td><td>Digitally comfortable sellers: questionnaire → indicative offer → final check.</td></tr>
+      <tr><td>Offline inspection</td><td>Less tech-savvy sellers and dealerships: inspector visit → quote → final check.</td></tr>
+    </table>
+  </section>
 
   <section class="cs-sec" id="tradeoffs">
     <h2>Trade-offs and What I'd Do Differently</h2>
     <ul class="arrows">
-      <li><b>Speed vs price accuracy:</b> offers came faster, with more risk of renegotiation. Structured inputs and the check at pickup kept that in bounds.</li>
-      <li><b>Seller effort:</b> some sellers didn't want to do the work, so booking an inspector stayed an option.</li>
-      <li><b>Next time:</b> add automated photo-quality and damage checks earlier, and track renegotiation from day one.</li>
+      <li><b>Questionnaire vs photos:</b> skipping photo uploads kept friction low, but we couldn't check condition visually upfront. The final inspection covered that risk.</li>
+      <li><b>Why the second inspection stayed:</b> the first visit was for pricing, and the second protected Spinny's money before it paid. I'd only cut the second one with solid data on how accurate sellers are.</li>
+      <li><b>Speed vs price accuracy:</b> faster offers meant more risk of repricing at pickup, so we tracked price revisions as closely as turnaround.</li>
+      <li><b>Next time:</b> track where seller answers differ from inspector findings from day one, ask follow-up questions only when an answer signals risk, and route inspections by risk. Low-risk cars would go fully digital, and only uncertain ones would get a visit.</li>
     </ul>
   </section>
 
-  <nav class="cs-next" aria-label="Case studies"><a href="../rightlife/">← RightLife</a><a href="../../#cases">Back to all case studies →</a></nav>
+  <nav class="cs-next" aria-label="Case studies"><a href="../rightlife/">← RightLife</a><a href="../../#builds">Next: Independent AI Products →</a></nav>
 </main>
 </body>
 </html>
